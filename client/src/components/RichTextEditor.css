@@ -1,0 +1,64 @@
+/* Custom styles for the rich text editor */
+.public-DraftStyleDefault-block {
+  margin: 0.5em 0;
+}
+
+.left-align .public-DraftStyleDefault-block {
+  text-align: left;
+}
+
+.center-align .public-DraftStyleDefault-block {
+  text-align: center;
+}
+
+.right-align .public-DraftStyleDefault-block {
+  text-align: right;
+}
+
+.blockquote {
+  border-left: 5px solid #eee;
+  color: #666;
+  font-family: 'Hoefler Text', 'Georgia', serif;
+  font-style: italic;
+  margin: 16px 0;
+  padding: 10px 20px;
+}
+
+.DraftEditor-root .FONT_SIZE_LARGE {
+  font-size: 1.5em !important;
+  line-height: 1.5em !important;
+}
+
+.DraftEditor-root .FONT_SIZE_SMALL {
+  font-size: 0.75em !important;
+  line-height: 1.2em !important;
+}
+
+.COLOR_RED {
+  color: #d32f2f;
+}
+
+/* Table styling */
+.public-DraftStyleDefault-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.public-DraftStyleDefault-table th,
+.public-DraftStyleDefault-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.public-DraftStyleDefault-table th {
+  background-color: #f2f2f2;
+  text-align: left;
+}
+
+/* Image styling */
+.public-DraftStyleDefault-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 10px auto;
+}

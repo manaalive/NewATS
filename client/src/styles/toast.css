@@ -1,0 +1,143 @@
+/* Custom Toast Styles */
+.Toastify__toast--error {
+  background-color: #dc3545 !important;
+  color: #ffffff !important;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3) !important;
+  border: 1px solid #b02a37 !important;
+}
+
+.Toastify__toast--success {
+  background-color: #28a745 !important;
+  color: #ffffff !important;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3) !important;
+  border: 1px solid #1e7e34 !important;
+}
+
+.Toastify__toast--warning {
+  background-color: #ffc107 !important;
+  color: #212529 !important;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3) !important;
+  border: 1px solid #d39e00 !important;
+}
+
+.Toastify__toast--info {
+  background-color: #17a2b8 !important;
+  color: #ffffff !important;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3) !important;
+  border: 1px solid #117a8b !important;
+}
+
+/* Toast container styling */
+.Toastify__toast-container {
+  width: 400px !important;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif !important;
+}
+
+/* Toast body styling */
+.Toastify__toast-body {
+  padding: 36px 40px !important;
+  margin: 0 !important;
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+/* Additional specific styling to ensure padding is applied */
+.Toastify__toast--error .Toastify__toast-body,
+.Toastify__toast--success .Toastify__toast-body,
+.Toastify__toast--warning .Toastify__toast-body,
+.Toastify__toast--info .Toastify__toast-body {
+  padding: 36px 40px !important;
+}
+
+/* Close button styling */
+.Toastify__close-button {
+  color: #ffffff !important;
+  opacity: 0.8 !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1 !important;
+}
+
+/* Progress bar styling */
+.Toastify__progress-bar--error {
+  background-color: #ffffff !important;
+  opacity: 0.7 !important;
+}
+
+.Toastify__progress-bar--success {
+  background-color: #ffffff !important;
+  opacity: 0.7 !important;
+}
+
+.Toastify__progress-bar--warning {
+  background-color: #212529 !important;
+  opacity: 0.7 !important;
+}
+
+.Toastify__progress-bar--info {
+  background-color: #ffffff !important;
+  opacity: 0.7 !important;
+}
+
+/* Icon styling for better visibility */
+.Toastify__toast--error .Toastify__toast-icon {
+  color: #ffffff !important;
+}
+
+.Toastify__toast--success .Toastify__toast-icon {
+  color: #ffffff !important;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon {
+  color: #212529 !important;
+}
+
+.Toastify__toast--info .Toastify__toast-icon {
+  color: #ffffff !important;
+}
+
+/* Animation improvements */
+.Toastify__toast {
+  min-height: 100px !important;
+  padding: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+/* Custom error message formatting */
+.toast-error-title {
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  margin-bottom: 4px !important;
+  display: block;
+}
+
+.toast-error-message {
+  font-weight: 400 !important;
+  font-size: 13px !important;
+  opacity: 0.95 !important;
+  line-height: 1.5 !important;
+}

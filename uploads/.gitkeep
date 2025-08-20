@@ -1,0 +1,2 @@
+# This file ensures the uploads folder is created in production
+# while keeping the folder contents ignored by Git
