@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = '/api/clients';
+const API_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api/') + 'clients';
 
 // Get all clients
 const getClients = async (token) => {

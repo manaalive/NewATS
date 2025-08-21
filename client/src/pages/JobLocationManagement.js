@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 import { usePermissions } from '../hooks/usePermissions';
-import { useSearchParams } from 'react-router-dom';
 import useConfirmationDialog from '../hooks/useConfirmationDialog';
 import { toast } from 'react-toastify';
 import { handleDeleteError } from '../utils/deleteErrorHandler';
@@ -21,6 +21,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 const JobLocationManagement = () => {
   const { hasRole } = useAuth();
   const { hasPermission, PERMISSIONS } = usePermissions();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { showDeleteConfirmation, ConfirmationDialog } = useConfirmationDialog();
   const [allLocations, setAllLocations] = useState([]);
@@ -133,7 +134,7 @@ const JobLocationManagement = () => {
             <GridActionsCellItem
               icon={<VisibilityIcon />}
               label="View"
-              onClick={() => window.location.href = `/joblocations/view/${params.id}`}
+              onClick={() => navigate(`/joblocations/view/${params.id}`)}
             />
           );
         }

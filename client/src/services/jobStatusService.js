@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-//const API_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api/') + 'jobstatuses';
-const API_URL = process.env.REACT_APP_API_URL + 'jobstatuses';
+const API_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api/') + 'jobstatuses';
 const handleResponse = (response) => {
   if (response.data && response.data.success !== undefined) {
     return response.data;

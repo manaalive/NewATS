@@ -35,7 +35,12 @@ app.use((req, res, next) => {
 });
 
 // Standard Middleware
-app.use(cors());
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' 
+    ? process.env.FRONTEND_URL || 'http://localhost:3000'
+    : 'http://localhost:3000',
+  credentials: true
+}));
 const accessLogger = require('./middleware/accessLogger');
 app.use(accessLogger);
 app.use(express.json({

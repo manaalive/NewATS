@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 import useConfirmationDialog from '../hooks/useConfirmationDialog';
 import { toast } from 'react-toastify';
@@ -25,6 +25,7 @@ import { usePermissions } from '../hooks/usePermissions';
 const CurrencyManagement = () => {
   const { token } = useAuth();
   const { hasPermission, PERMISSIONS } = usePermissions();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { showDeleteConfirmation, ConfirmationDialog } = useConfirmationDialog();
   const [allCurrencies, setAllCurrencies] = useState([]);
@@ -51,7 +52,7 @@ const CurrencyManagement = () => {
 
   const fetchCurrencies = async () => {
     try {
-      const currenciesData = await currencyService.getAll(token);
+      const currenciesData = await currencyService.getAll();
       console.log('Currencies fetched in CurrencyManagement:', currenciesData);
       const data = Array.isArray(currenciesData) ? currenciesData : [];
       setAllCurrencies(data);
@@ -101,10 +102,10 @@ const CurrencyManagement = () => {
       };
 
       if (currentCurrency.id) {
-        await currencyService.update(currentCurrency.id, currencyData, token);
+        await currencyService.update(currentCurrency.id, currencyData);
         toast.success('Currency updated successfully');
       } else {
-        await currencyService.create(currencyData, token);
+        await currencyService.create(currencyData);
         toast.success('Currency created successfully');
       }
       fetchCurrencies();
@@ -131,7 +132,7 @@ const CurrencyManagement = () => {
       );
       
       if (confirmed) {
-        await currencyService.remove(id, token);
+        await currencyService.remove(id);
         toast.success('Currency deleted successfully');
         fetchCurrencies();
       }
@@ -180,7 +181,7 @@ const CurrencyManagement = () => {
                 renderCell: (params) => (
                   <>
                     {hasPermission(PERMISSIONS.CURRENCY_READ) && (
-                      <IconButton onClick={() => window.location.href = `/currencies/view/${params.id}`}>
+                      <IconButton onClick={() => navigate(`/currencies/view/${params.id}`)}>
                         <Visibility />
                       </IconButton>
                     )}

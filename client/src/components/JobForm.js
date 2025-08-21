@@ -93,7 +93,7 @@ function JobForm() {
           jobStatusService.getJobStatuses(token),
           jobTypeService.getJobTypes(token),
           locationService.getAllLocations(),
-          currencyService.getAll(token),
+          currencyService.getAll(),
           payRateTypeService.getAll(token),
           userService.getRecruiters(token),
           workStatusService.getWorkStatuses(token),

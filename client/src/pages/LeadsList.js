@@ -37,8 +37,15 @@ const LeadsList = () => {
       try {
         setLoading(true);
         const response = await getLeads();
-        setAllLeads(response.data);
-        setLeads(response.data);
+        // The response should be { success: true, data: array, count: number }
+        if (response && response.success && Array.isArray(response.data)) {
+          setAllLeads(response.data);
+          setLeads(response.data);
+        } else {
+          console.warn('Invalid leads response structure:', response);
+          setAllLeads([]);
+          setLeads([]);
+        }
         setLoading(false);
       } catch (error) {
         if (error.response?.status === 403) {
@@ -139,7 +146,7 @@ const LeadsList = () => {
     },
   ];
 
-  const rows = leads.map(lead => ({
+  const rows = (leads || []).map(lead => ({
     id: lead.id || lead.id,
     name: lead.name,
     email: lead.email,

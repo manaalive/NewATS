@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 import { usePermissions } from '../hooks/usePermissions';
 import useConfirmationDialog from '../hooks/useConfirmationDialog';
@@ -19,6 +20,7 @@ import { handleDeleteError } from '../utils/deleteErrorHandler';
 
 function JobTypeManagement() {
   const { hasRole, token } = useAuth();
+  const navigate = useNavigate();
   const { hasPermission, PERMISSIONS } = usePermissions();
   const { showDeleteConfirmation, ConfirmationDialog } = useConfirmationDialog();
   const [allJobTypes, setAllJobTypes] = useState([]);
@@ -124,7 +126,7 @@ function JobTypeManagement() {
             <GridActionsCellItem
               icon={<VisibilityIcon />}
               label="View"
-              onClick={() => window.location.href = `/jobtypes/view/${params.id}`}
+              onClick={() => navigate(`/jobtypes/view/${params.id}`)}
             />
           );
         }

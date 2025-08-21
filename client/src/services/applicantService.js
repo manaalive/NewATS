@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-const API_URL = '/api/applicants';
-//const API_URL = process.env.REACT_APP_API_URL +  'applicants';
+const API_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api/') + 'applicants';
 
 // Get all applicants (optionally filtered by jobId)
 const getApplicants = async (token, jobId = null) => {

@@ -1,8 +1,7 @@
 import axios from 'axios';
 import authHeader from './authHeader';
 
-//const API_URL = '/api/leads/';
-const API_URL = process.env.REACT_APP_API_URL + 'leads/';
+const API_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api/') + 'leads/';
 
 const createLead = async (leadData) => {
   const response = await axios.post(API_URL, leadData, { headers: authHeader() });

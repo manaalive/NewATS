@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { formatDateUSA } from '../utils/dateUtils';
 import { Box, IconButton } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
@@ -18,6 +19,7 @@ import { handleDeleteError } from '../utils/deleteErrorHandler';
 
 const PayRateTypeManagement = () => {
   const { token } = useAuth();
+  const navigate = useNavigate();
   const { hasPermission, PERMISSIONS } = usePermissions();
   const { showDeleteConfirmation, ConfirmationDialog } = useConfirmationDialog();
   
@@ -30,7 +32,7 @@ const PayRateTypeManagement = () => {
       renderCell: (params) => (
         <Box>
           {hasPermission(PERMISSIONS.PAYRATETYPE_READ) && (
-            <IconButton onClick={() => window.location.href = `/payratetypes/view/${params.row.id}`}>
+            <IconButton onClick={() => navigate(`/payratetypes/view/${params.row.id}`)}>
               <VisibilityIcon />
             </IconButton>
           )}

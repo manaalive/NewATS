@@ -12,19 +12,18 @@ import {
   InputLabel,
   FormControl,
   FormHelperText,
-  Grid,
   Paper,
   Breadcrumbs,
   Link
 } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
-import BusinessIcon from '@mui/icons-material/Business';
 import { getLead, updateLead } from '../services/leadService';
 import { toast } from 'react-toastify';
 import currencyService from '../services/currencyService';
 import useFetch from '../hooks/useFetch';
 import FourColumnBlock from '../components/shared/FourColumnBlock';
 import TwoColumnBlock from '../components/shared/TwoColumnBlock';
+import { useAuth } from '../context/authContext';
 
 const industryOptions = [
   { value: 'Technology', label: 'Technology' },
@@ -71,8 +70,9 @@ const EditLeadPage = () => {
   const { data: users } = useFetch('/api/users');
   const [loading, setLoading] = useState(true);
   const [currencies, setCurrencies] = useState([]);
-  const [currencyLoading, setCurrencyLoading] = useState(true);
+  const [, setCurrencyLoading] = useState(true);
   const [initialValues, setInitialValues] = useState(null);
+  const { token } = useAuth();
 
   useEffect(() => {
     const fetchCurrencies = async () => {
@@ -90,8 +90,10 @@ const EditLeadPage = () => {
       }
     };
 
-    fetchCurrencies();
-  }, []);
+    if (token) {
+      fetchCurrencies();
+    }
+  }, [token]);
 
   useEffect(() => {
     const fetchLead = async () => {
@@ -128,7 +130,23 @@ const EditLeadPage = () => {
 
   const handleSubmit = async (values) => {
     try {
-      await updateLead(leadId, values);
+      // Transform field names to match server expectations
+      const transformedValues = {
+        ...values,
+        defaultCurrencyId: values.defaultCurrency || null,
+        assignedToId: values.assignedTo || null
+      };
+      
+      // Remove the old field names
+      delete transformedValues.defaultCurrency;
+      delete transformedValues.assignedTo;
+      
+      // Handle website validation - if empty string, set to null to avoid URL validation error
+      if (transformedValues.website === '') {
+        transformedValues.website = null;
+      }
+      
+      await updateLead(leadId, transformedValues);
       toast.success('Lead updated successfully');
       navigate('/leads');
     } catch (error) {
@@ -144,8 +162,7 @@ const EditLeadPage = () => {
     );
   }
 
-  // Ensure currencies is always an array for safe mapping
-  const safeCurrencies = Array.isArray(currencies) ? currencies : [];
+  // Note: currencies state is available for dropdown rendering
 
   return (
     <Box sx={{ p: 3 }}>

@@ -344,7 +344,7 @@ function ApplicantManagement() {
           headers: { Authorization: `Bearer ${token}` }
         });
         
-        if (applicationsResponse.data.success) {
+        if (applicationsResponse.data.success && Array.isArray(applicationsResponse.data.data)) {
           updatedApplicant.applications = applicationsResponse.data.data.map(app => {
             const appData = { ...app };
             appData.id = appData.id;
@@ -353,6 +353,9 @@ function ApplicantManagement() {
             }
             return appData;
           });
+        } else {
+          console.warn('Invalid applications response structure:', applicationsResponse.data);
+          updatedApplicant.applications = [];
         }
         
         // Update both allApplicants and applicants arrays

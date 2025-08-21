@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 import { usePermissions } from '../hooks/usePermissions';
-import { useLocation, useSearchParams } from 'react-router-dom';
 import useConfirmationDialog from '../hooks/useConfirmationDialog';
 import { toast } from 'react-toastify';
 import { handleDeleteError } from '../utils/deleteErrorHandler';
@@ -26,6 +26,7 @@ import {
 } from '@mui/material';
 
 const PriorityManagement = () => {
+  const navigate = useNavigate();
   const { token, hasRole } = useAuth();
   const { hasPermission, PERMISSIONS } = usePermissions();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -157,7 +158,7 @@ const PriorityManagement = () => {
             <GridActionsCellItem
               icon={<VisibilityIcon />}
               label="View"
-              onClick={() => window.location.href = `/priorities/view/${params.id}`}
+              onClick={() => navigate(`/priorities/view/${params.id}`)}
             />
           );
         }

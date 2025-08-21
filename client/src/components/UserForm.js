@@ -57,7 +57,12 @@ function UserForm({ open, onClose, onSubmit, user }) {
     const fetchRoles = async () => {
       try {
         const res = await axios.get('/api/roles');
-        setAvailableRoles(res.data.data.map(role => role.name));
+        if (res.data && res.data.success && Array.isArray(res.data.data)) {
+          setAvailableRoles(res.data.data.map(role => role.name));
+        } else {
+          console.warn('Invalid roles response structure:', res.data);
+          setAvailableRoles([]);
+        }
       } catch (err) {
         console.error('Error fetching roles:', err);
       }
@@ -87,7 +92,12 @@ function UserForm({ open, onClose, onSubmit, user }) {
             role: userRole || '',
             supervisor: userRes.data.data.supervisor?.id || null
           });
-          setAvailableRoles(rolesRes.data.data.map(role => role.name));
+          if (rolesRes.data && rolesRes.data.success && Array.isArray(rolesRes.data.data)) {
+            setAvailableRoles(rolesRes.data.data.map(role => role.name));
+          } else {
+            console.warn('Invalid roles response structure:', rolesRes.data);
+            setAvailableRoles([]);
+          }
           setAvailableSupervisors(supervisorsRes.data.data);
         } catch (err) {
           console.error('Error fetching data:', err);
@@ -112,7 +122,12 @@ function UserForm({ open, onClose, onSubmit, user }) {
               }
             })
           ]);
-          setAvailableRoles(rolesRes.data.data.map(role => role.name));
+          if (rolesRes.data && rolesRes.data.success && Array.isArray(rolesRes.data.data)) {
+            setAvailableRoles(rolesRes.data.data.map(role => role.name));
+          } else {
+            console.warn('Invalid roles response structure:', rolesRes.data);
+            setAvailableRoles([]);
+          }
           setAvailableSupervisors(supervisorsRes.data.data);
         } catch (err) {
           console.error('Error fetching initial data:', err);

@@ -1,6 +1,7 @@
 import axios from 'axios';
+import authHeader from './authHeader';
 
-const API_URL = process.env.REACT_APP_API_URL + 'currencies';
+const API_URL = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api/') + 'currencies';
 
 const handleResponse = (response) => {
   if (response.data && response.data.success !== undefined) {
@@ -27,11 +28,11 @@ const handleError = (error) => {
   };
 };
 
-const getAll = async (token) => {
+const getAll = async () => {
   try {
     console.log('Fetching currencies from:', API_URL);
     const response = await axios.get(API_URL, { 
-      headers: { Authorization: `Bearer ${token}` } 
+      headers: authHeader() 
     });
     console.log('Currencies response:', response.data);
     
@@ -50,10 +51,10 @@ const getAll = async (token) => {
   }
 };
 
-const get = async (id, token) => {
+const get = async (id) => {
   try {
     const response = await axios.get(`${API_URL}/${id}`, { 
-      headers: { Authorization: `Bearer ${token}` } 
+      headers: authHeader() 
     });
     return handleResponse(response);
   } catch (error) {
@@ -61,12 +62,12 @@ const get = async (id, token) => {
   }
 };
 
-const create = async (data, token) => {
+const create = async (data) => {
   try {
     console.log('Creating currency with:', data);
     const response = await axios.post(API_URL, data, { 
       headers: { 
-        Authorization: `Bearer ${token}`,
+        ...authHeader(),
         'Content-Type': 'application/json'
       } 
     });
@@ -78,12 +79,12 @@ const create = async (data, token) => {
   }
 };
 
-const update = async (id, data, token) => {
+const update = async (id, data) => {
   try {
     console.log('Updating currency with ID:', id, 'data:', data);
     const response = await axios.put(`${API_URL}/${id}`, data, { 
       headers: { 
-        Authorization: `Bearer ${token}`,
+        ...authHeader(),
         'Content-Type': 'application/json'
       } 
     });
@@ -95,12 +96,12 @@ const update = async (id, data, token) => {
   }
 };
 
-const remove = async (id, token) => {
+const remove = async (id) => {
   try {
     console.log('Deleting currency with ID:', id);
     const response = await axios.delete(`${API_URL}/${id}`, { 
       headers: { 
-        Authorization: `Bearer ${token}`,
+        ...authHeader(),
         'Content-Type': 'application/json'
       } 
     });

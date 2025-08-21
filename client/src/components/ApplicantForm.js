@@ -105,7 +105,7 @@ function ApplicantForm() {
             console.warn('Could not fetch locations (permission denied):', err.message);
             return null;
           }),
-          currencyService.getAll(token).catch(err => {
+          currencyService.getAll().catch(err => {
             console.warn('Could not fetch currencies (permission denied):', err.message);
             return null;
           }),

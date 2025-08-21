@@ -104,7 +104,7 @@ function JobManagement() {
   const fetchJobStats = async () => {
     try {
       console.log('Fetching job stats...');
-      const res = await axios.get('/api/dashboard/job-stats', {
+      const res = await axios.get(`${process.env.REACT_APP_API_URL || 'http://localhost:5000/api/'}dashboard/job-stats`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       console.log('Job stats response:', res.data);
@@ -127,25 +127,33 @@ function JobManagement() {
         locationService.getAllLocations()
       ]);
 
-      if (jobTypeRes.success) {
+      if (jobTypeRes && jobTypeRes.success && Array.isArray(jobTypeRes.data)) {
         setJobTypeOptions(['All Job Types', ...jobTypeRes.data.map(type => type.name)]);
+      } else {
+        console.warn('Job types response is invalid or empty:', jobTypeRes);
+        setJobTypeOptions(['All Job Types']);
       }
       
-      if (statusRes.success) {
+      if (statusRes && statusRes.success && Array.isArray(statusRes.data)) {
         const statusMap = {};
         statusRes.data.forEach(status => {
           statusMap[status.id] = status.name;
         });
         setStatuses(statusMap);
         setStatusOptions(['All Statuses', ...statusRes.data.map(status => status.name)]);
+      } else {
+        console.warn('Status response is invalid or empty:', statusRes);
+        setStatusOptions(['All Statuses']);
       }
 
-      if (locationRes.success) {
+      if (locationRes && locationRes.success && Array.isArray(locationRes.data)) {
         const locationMap = {};
         locationRes.data.forEach(location => {
           locationMap[location.id] = `${location.country}, ${location.state || ''}, ${location.location}`;
         });
         setLocations(locationMap);
+      } else {
+        console.warn('Location response is invalid or empty:', locationRes);
       }
     } catch (err) {
       console.error('Error fetching statuses/locations:', err);
@@ -252,7 +260,7 @@ function JobManagement() {
     
     if (confirmed) {
       try {
-        const res = await axios.delete(`/api/jobs/${jobId}`, {
+        const res = await axios.delete(`${process.env.REACT_APP_API_URL || 'http://localhost:5000/api/'}jobs/${jobId}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         
@@ -426,7 +434,7 @@ function JobManagement() {
       
       // Create applications for each selected applicant
       const promises = selectedApplicantIds.map(applicantId => 
-        axios.post('/api/applicant-applications', {
+        axios.post(`${process.env.REACT_APP_API_URL || 'http://localhost:5000/api/'}applicant-applications`, {
           applicantId: applicantId,
           jobId: jobId
         }, {
